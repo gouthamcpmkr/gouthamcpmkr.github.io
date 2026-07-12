@@ -68,6 +68,9 @@ if (serviceForm) {
     serviceForm.addEventListener('submit', async (event) => {
         event.preventDefault();
 
+        const loader = document.getElementById('loadingOverlay');
+        const button = document.getElementById('submitBtn');
+
         const fullName = document.getElementById('full-name').value.trim();
         const phoneNumber = document.getElementById('phone-number').value.trim();
         const serviceType = document.getElementById('service-type').value.trim();
@@ -93,6 +96,9 @@ if (serviceForm) {
 
         };
 
+        loader.classList.add('active');
+        button.disabled = true;
+
         try {
             const response = await fetch("https://super-dust-b6ef.gouthamcp2007.workers.dev/", {
                 method: "POST",
@@ -109,15 +115,22 @@ if (serviceForm) {
             statusMessage.textContent = `Thanks, ${fullName}! We will contact you shortly about your ${serviceType.toLowerCase()} request.`;
             statusMessage.className = 'form-status success';
 
-            alert(`Thank you, ${fullName}! Your request has been submitted.`);
+            loader.classList.remove('active');
+            button.disabled = false;
 
             serviceForm.reset();
+            alert(`Thank you, ${fullName}! Your request has been submitted.`);
 
         } catch (error) {
             console.error(error);
 
+            loader.classList.remove('active');
+            button.disabled = false;
+
             statusMessage.textContent = "Unable to submit your request. Please try again.";
             statusMessage.className = "form-status error";
+
+            alert(`Unable to submit your request. Please try again.`);
         }
     });
 }
