@@ -58,7 +58,9 @@
                 </div>
             </div>
         </div>
-
+        <div id="loadingOverlay" class="overlay">
+            <div class="spinner"></div>
+        </div>
         <main id="top">
             <section class="hero-section" id="services-overview">
                 <div class="hero-copy">
@@ -121,22 +123,27 @@
                                 <label class="field">
                                     <span data-ml="പ്രവർത്തനത്തിന്റെ തരം" data-en="Type of work">Type of work</span>
                                     <select id="service-type" name="serviceType" required>
-                                        <option data-ml="സേവനം തിരഞ്ഞെടുക്കുക" data-en="Select a service">Select a
-                                            service</option>
+                                        <option value="" disabled selected hidden data-ml="സേവനം തിരഞ്ഞെടുക്കുക"
+                                            data-en="Select a service">Select a service</option>
                                         <option data-ml="ഇലക്ട്രിക്കൽ" data-en="Electrical">Electrical</option>
                                         <option data-ml="പ്ലബിംഗ്" data-en="Plumbing">Plumbing</option>
-                                        <option data-ml="ആപ്ലയൻസ് റീപ്പർ" data-en="Appliance repair">Appliance repair
-                                        </option>
-                                        <option data-ml="പെയിന്റിംഗ്" data-en="Painting">Painting</option>
-                                        <option data-ml="സാധാരണ മെയിൻറെന്‍സ്" data-en="General maintenance">General
-                                            maintenance</option>
+                                        <!-- <option data-ml="ആപ്ലയൻസ് റീപ്പർ" data-en="Appliance repair">Appliance repair</option> -->
+                                        <!-- <option data-ml="പെയിന്റിംഗ്" data-en="Painting">Painting</option> -->
+                                        <!-- <option data-ml="സാധാരണ മെയിൻറെന്‍സ്" data-en="General maintenance">General maintenance</option> -->
                                     </select>
                                 </label>
                                 <label class="field">
                                     <span data-ml="സ്ഥലം" data-en="Location">Location</span>
-                                    <input data-ml="പ്രദേശം / സമൂഹം / നഗരം" data-en="Area / Society / City"
-                                        id="service-location" name="serviceLocation" type="text"
-                                        placeholder="Area / Society / City" required />
+                                    <select id="service-location" name="serviceLocation" required>
+                                        <option value="" disabled selected hidden data-ml="സ്ഥലം തിരഞ്ഞെടുക്കുക"
+                                            data-en="Select a location">Select a location</option>
+                                        <option data-ml="വൈറ്റില" data-en="Vyttila">Vyttila</option>
+                                        <option data-ml="കലൂർ" data-en="Kaloor">Kaloor</option>
+                                        <option data-ml="പനമ്പിള്ളി നഗർ" data-en="Panampilly Nagar">Panampilly Nagar
+                                        </option>
+                                        <option data-ml="ഇടപ്പള്ളി" data-en="Edappally">Edappally</option>
+                                        <option data-ml="കാക്കനാട്" data-en="Kakkanad">Kakkanad</option>
+                                    </select>
                                 </label>
                             </div>
 
@@ -171,8 +178,9 @@
                             <!-- </label> -->
                         </fieldset>
 
-                        <button data-ml="സേവനം ബുക്ക് ചെയ്യുക" data-en="Book Service" class="submit-button"
+                        <button data-ml="സേവനം ബുക്ക് ചെയ്യുക" data-en="Book Service" class="submit-button" id="submitBtn"
                             type="submit">Book Service</button>
+
                         <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
                     </form>
                 </section>
