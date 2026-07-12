@@ -167,7 +167,8 @@ img {
     width: 100%;
     height: 100%;
     background: rgba(0, 0, 0, 0.7);
-    display: none; /* Hidden by default */
+    display: none;
+    /* Hidden by default */
     justify-content: center;
     align-items: center;
     z-index: 1000;
@@ -186,16 +187,19 @@ img {
     margin: 0 0 0.75rem;
     font-size: 1.35rem;
 }
+
 .popup-content p {
     margin: 0.5rem 0 1rem;
     color: var(--muted);
 }
+
 .btn-group {
     display: flex;
     width: 100%;
     margin-top: 20px;
     gap: 0rem;
 }
+
 .popup-content button {
     background: linear-gradient(135deg, var(--primary) 0%, #4fa2ee 100%);
     color: white;
@@ -379,6 +383,48 @@ img {
 
 .submit-button:hover {
     transform: translateY(-1px);
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(244, 249, 255, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    /* Hidden by default */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--bg);
+    border-top: 4px solid var(--accent);
+    /* Accent color for the spinner */
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
 }
 
 .form-status {
@@ -646,5 +692,9 @@ img {
     .service-form textarea {
         padding: 0.6rem 0.7rem;
         font-size: 0.85rem;
+    }
+
+    .site-footer p {
+        font-size: 0.8rem;
     }
 }
